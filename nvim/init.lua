@@ -13,7 +13,6 @@ vim.cmd.colorscheme('pablo')
 -- keep cursor away from screen edges
 vim.opt.scrolloff = 8
 vim.opt.sidescrolloff = 8
-vim.opt.wrap = false
 
 -- prompt instead of failing on unsaved changes
 vim.opt.confirm = true
@@ -49,6 +48,7 @@ vim.opt.shortmess:append('I')
 vim.pack.add({
   'https://github.com/neovim/nvim-lspconfig',
   'https://github.com/nvim-treesitter/nvim-treesitter',
+  'https://github.com/tpope/vim-fugitive',
 })
 
 -- Language servers
@@ -69,3 +69,6 @@ vim.api.nvim_create_autocmd('FileType', {
 vim.opt.foldlevelstart = 99
 vim.opt.foldmethod = 'expr'
 vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+
+-- use the system clipboard
+vim.opt.clipboard = 'unnamedplus'
