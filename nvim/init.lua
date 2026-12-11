@@ -72,3 +72,8 @@ vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 
 -- use the system clipboard
 vim.opt.clipboard = 'unnamedplus'
+
+-- map jk to enter into Normal mode
+vim.keymap.set("i", "jk", "<Esc>", {
+    desc = "Exit insert mode"
+})
