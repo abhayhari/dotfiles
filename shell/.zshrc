@@ -20,4 +20,5 @@ source <(fzf --zsh)
 
 export VISUAL=nvim
 export EDITOR=nvim
+bindkey -M viins 'jk' vi-cmd-mode
 
