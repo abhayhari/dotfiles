@@ -22,3 +22,16 @@ export VISUAL=nvim
 export EDITOR=nvim
 bindkey -M viins 'jk' vi-cmd-mode
 
+# Autosuggestion keybindings (Vim insert mode)
+bindkey -M viins '^ ' autosuggest-accept  # Accept entire suggestion
+bindkey -M viins '^[f' forward-word       # Accept one word at a time
+
+# yazi config
+function y() {
+	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+	command rm -f -- "$tmp"
+}
+

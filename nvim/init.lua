@@ -49,6 +49,7 @@ vim.pack.add({
   'https://github.com/neovim/nvim-lspconfig',
   'https://github.com/nvim-treesitter/nvim-treesitter',
   'https://github.com/tpope/vim-fugitive',
+  'https://github.com/MeanderingProgrammer/render-markdown.nvim'
 })
 
 -- Language servers
@@ -81,3 +82,7 @@ vim.keymap.set("i", "jk", "<Esc>", {
 vim.keymap.set("v", "jk", "<Esc>", { 
     desc = "Exit visual mode"
 })
+
+-- configure neovim for unix file endings
+vim.opt.fileformat = "unix"
+vim.opt.fileformats = { "unix", "dos" }
