@@ -53,6 +53,7 @@ vim.pack.add({
 	"https://github.com/mikavilpas/yazi.nvim",
 	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/kylechui/nvim-surround",
+	'https://github.com/MeanderingProgrammer/render-markdown.nvim'
 })
 
 -- Language servers
