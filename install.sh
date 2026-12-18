@@ -9,3 +9,16 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
 git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k"
 
 git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+
+# Symlinks
+# zsh
+ln -sfn ~/projects/dotfiles/shell/.zshrc ~/.zshrc
+
+# neovim
+ln -sfn ~/projects/dotfiles/nvim/init.lua ~/.config/nvim/init.lua
+
+# tmux
+ln -sfn ~/projects/dotfiles/tmux/.tmux.conf ~/.tmux.conf
+
+# git
+ln -sfn ~/projects/dotfiles/git/.gitconfig ~/.gitconfig

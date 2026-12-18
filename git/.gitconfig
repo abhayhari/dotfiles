@@ -1,3 +1,7 @@
+[user]
+	name = Abhay Hari
+[include]
+	path = ~/.gitconfig.local
 [core]
 	editor = nvim
 	pager = delta

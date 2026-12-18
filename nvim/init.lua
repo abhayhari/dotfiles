@@ -46,10 +46,14 @@ vim.opt.shortmess:append('I')
 
 -- Plugins
 vim.pack.add({
-  'https://github.com/neovim/nvim-lspconfig',
-  'https://github.com/nvim-treesitter/nvim-treesitter',
-  'https://github.com/tpope/vim-fugitive',
-  'https://github.com/MeanderingProgrammer/render-markdown.nvim'
+	'https://github.com/neovim/nvim-lspconfig',
+	'https://github.com/nvim-treesitter/nvim-treesitter',
+	'https://github.com/tpope/vim-fugitive',
+	"https://github.com/junegunn/fzf",
+	"https://github.com/junegunn/fzf.vim",
+	"https://github.com/mikavilpas/yazi.nvim",
+	"https://github.com/nvim-lua/plenary.nvim",
+	"https://github.com/kylechui/nvim-surround",
 })
 
 -- Language servers
@@ -86,3 +90,22 @@ vim.keymap.set("v", "jk", "<Esc>", {
 -- configure neovim for unix file endings
 vim.opt.fileformat = "unix"
 vim.opt.fileformats = { "unix", "dos" }
+
+-- Leader key
+vim.g.mapleader = " "
+
+-- FZF keybindings
+vim.keymap.set("n", "<leader>f", ":Files<CR>")
+vim.keymap.set("n", "<leader>g", ":Rg<CR>")
+vim.keymap.set("n", "<leader>b", ":Buffers<CR>")
+vim.keymap.set("n", "<leader>h", ":History<CR>")
+vim.keymap.set("n", "<leader>m", ":Maps<CR>")
+
+-- yazi keybinding
+vim.keymap.set("n", "-", "<cmd>Yazi<CR>")
+
+-- config to update buffer when changes happen
+vim.opt.autoread = true
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
+    command = "checktime",
+})
