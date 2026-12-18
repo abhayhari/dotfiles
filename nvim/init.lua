@@ -7,9 +7,6 @@ vim.opt.relativenumber = true
 -- colors are rendered at full quality
 vim.opt.termguicolors = true
 
--- color scheme
-vim.cmd.colorscheme('pablo')
-
 -- keep cursor away from screen edges
 vim.opt.scrolloff = 8
 vim.opt.sidescrolloff = 8
@@ -53,8 +50,12 @@ vim.pack.add({
 	"https://github.com/mikavilpas/yazi.nvim",
 	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/kylechui/nvim-surround",
-	'https://github.com/MeanderingProgrammer/render-markdown.nvim'
+	'https://github.com/MeanderingProgrammer/render-markdown.nvim',
+	"https://github.com/yunlingz/equinusocio-material.vim"
 })
+-- color scheme
+vim.g.equinusocio_material_style = "pure"
+vim.cmd.colorscheme("equinusocio_material")
 
 -- Language servers
 vim.lsp.enable({ 'gopls', 'pyright' })
