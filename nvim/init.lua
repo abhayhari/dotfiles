@@ -88,7 +88,36 @@ vim.keymap.set("v", "jk", "<Esc>", {
     desc = "Exit visual mode"
 })
 
--- configure neovim for unix file endings
+-- file ending stuff
+if vim.fn.has("wsl") == 1 then
+	vim.g.clipboard = {
+		name = "WslClipboard",
+		copy = {
+			["+"] = "clip.exe",
+			["*"] = "clip.exe",
+		},
+		paste = {
+			["+"] = 'powershell.exe -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
+			["*"] = 'powershell.exe -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
+		},
+		cache_enabled = 0,
+	}
+elseif vim.fn.has("mac") == 1 then
+	vim.g.clipboard = {
+		name = "MacClipboard",
+		copy = {
+			["+"] = "pbcopy",
+			["*"] = "pbcopy",
+		},
+		paste = {
+			["+"] = "pbpaste",
+			["*"] = "pbpaste",
+		},
+		cache_enabled = 0,
+	}
+end
+
+-- ensure files have unix file endings
 vim.opt.fileformat = "unix"
 vim.opt.fileformats = { "unix", "dos" }
 
