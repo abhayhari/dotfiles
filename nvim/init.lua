@@ -23,10 +23,10 @@ vim.opt.hlsearch = true
 -- preview substitutions in a split
 vim.opt.inccommand = 'split'
 
--- command-line completion: longest prefix first, then cycle matches
+-- command-line completion
 vim.opt.wildmode = 'longest:full,full'
 
--- trigger CursorHold-driven UI sooner; swap file written more often
+-- controls how long vim waits (in ms) before executing an action
 vim.opt.updatetime = 250
 
 -- persistent undo, stored outside project directories
@@ -41,7 +41,7 @@ vim.opt.belloff = 'all'
 -- skip the intro message
 vim.opt.shortmess:append('I')
 
--- Plugins
+-- plugins
 vim.pack.add({
 	'https://github.com/neovim/nvim-lspconfig',
 	'https://github.com/nvim-treesitter/nvim-treesitter',
@@ -53,17 +53,18 @@ vim.pack.add({
 	'https://github.com/MeanderingProgrammer/render-markdown.nvim',
 	"https://github.com/yunlingz/equinusocio-material.vim"
 })
+
 -- color scheme
 vim.g.equinusocio_material_style = "pure"
 vim.cmd.colorscheme("equinusocio_material")
 
--- Language servers
+-- language servers
 vim.lsp.enable({ 'gopls', 'pyright' })
 
--- Tree-sitter parsers (async; no-op once installed)
+-- tree-sitter parsers 
 require('nvim-treesitter').install({ 'go', 'python' })
 
--- Tree-sitter syntax highlighting (pcall: skip filetypes with no parser)
+-- tree-sitter syntax highlighting 
 vim.api.nvim_create_autocmd('FileType', {
   pattern = '*',
   callback = function()
@@ -71,7 +72,7 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
--- Folds
+-- folds
 vim.opt.foldlevelstart = 99
 vim.opt.foldmethod = 'expr'
 vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
@@ -121,7 +122,7 @@ end
 vim.opt.fileformat = "unix"
 vim.opt.fileformats = { "unix", "dos" }
 
--- Leader key
+-- leader key
 vim.g.mapleader = " "
 
 -- yazi keybinding

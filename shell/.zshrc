@@ -22,9 +22,9 @@ export VISUAL=nvim
 export EDITOR=nvim
 bindkey -M viins 'jk' vi-cmd-mode
 
-# Autosuggestion keybindings (Vim insert mode)
-bindkey -M viins '^ ' autosuggest-accept  # Accept entire suggestion
-bindkey -M viins '^[f' forward-word       # Accept one word at a time
+# autosuggestion keybindings (Vim insert mode)
+bindkey -M viins '^ ' autosuggest-accept  # accept entire suggestion
+bindkey -M viins '^[f' forward-word       # accept one word at a time
 
 # yazi config
 function y() {
