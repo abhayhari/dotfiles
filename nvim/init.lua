@@ -46,7 +46,6 @@ vim.pack.add({
 	'https://github.com/neovim/nvim-lspconfig',
 	'https://github.com/nvim-treesitter/nvim-treesitter',
 	'https://github.com/tpope/vim-fugitive',
-        "https://github.com/ibhagwan/fzf-lua",
 	"https://github.com/mikavilpas/yazi.nvim",
 	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/kylechui/nvim-surround",
